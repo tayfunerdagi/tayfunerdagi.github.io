@@ -3,41 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tayfun Games</title>
-<meta name="description" content="Tayfun Games makes small, friendly mobile games. Home of Shoo! Bird Puzzle.">
+<title>Tayfun Games - Shoo! Bird Puzzle</title>
+<meta name="description" content="Tayfun Games makes small, friendly mobile games. Home of Shoo! Bird Puzzle: tap the birds off the wire before the sneaky cat pounces.">
+<meta property="og:title" content="Shoo! Bird Puzzle">
+<meta property="og:description" content="Tap the birds off the wire before the sneaky cat pounces. 300 levels, 20 languages, free to play.">
+<meta property="og:image" content="https://tayfunerdagi.github.io/img/shoo_menu.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/shoo_icon.png">
 <style>
-  :root { color-scheme: light dark; --ink: #1d2433; --soft: #5b6478; --paper: #f6f8fc; --card: #ffffff; --line: #dfe5f0; --accent: #1f6feb; }
+  :root {
+    color-scheme: light dark;
+    --ink: #1b2540; --soft: #55607a; --paper: #eef6ff; --card: #ffffff; --line: #d5e3f5;
+    --accent: #1565d8; --sun: #ffc93c; --sky1: #7cc8ff; --sky2: #dff2ff; --pill: #fff3cf; --pill-ink: #7a5200;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --ink: #e8ecf5; --soft: #a2abc0; --paper: #121722; --card: #1a2130; --line: #2a3346; --accent: #6ea8ff; }
+    :root {
+      --ink: #e9eefb; --soft: #a3aec7; --paper: #0f1626; --card: #182135; --line: #28344e;
+      --accent: #7db4ff; --sky1: #16345c; --sky2: #0f1626; --pill: #3a2f10; --pill-ink: #ffd874;
+    }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; color: var(--ink); background: var(--paper); }
-  main { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  h1 { font-size: 2rem; margin: 0 0 .4rem; }
-  h2 { font-size: 1.25rem; margin: 0 0 .3rem; }
-  p { margin: .5rem 0; }
-  .lead { color: var(--soft); font-size: 1.1rem; margin-bottom: 2rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.4rem; }
-  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .9rem; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink); background: var(--paper); }
   a { color: var(--accent); }
-  footer { margin-top: 2.5rem; color: var(--soft); font-size: .9rem; }
+  .top { max-width: 960px; margin: 0 auto; padding: 1.1rem 1.25rem; font-weight: 700; letter-spacing: .02em; }
+  .hero { background: linear-gradient(180deg, var(--sky1), var(--sky2)); border-block: 1px solid var(--line); }
+  .hero-in { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; display: flex; gap: 1.5rem; align-items: center; }
+  .icon { width: 128px; height: 128px; border-radius: 28px; flex: none; box-shadow: 0 10px 24px rgba(10, 40, 90, .28); }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 .5rem; text-wrap: balance; }
+  .lead { font-size: 1.15rem; margin: 0 0 1rem; max-width: 34rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .pills li { background: var(--pill); color: var(--pill-ink); border-radius: 999px; padding: .3rem .85rem; font-weight: 600; font-size: .95rem; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+  h2 { font-size: 1.35rem; margin: 2.25rem 0 .9rem; }
+  .shots { display: flex; gap: 1rem; overflow-x: auto; padding: .25rem .25rem 1rem; margin-inline: -.25rem; scroll-snap-type: x mandatory; }
+  .shots img { flex: none; width: min(62vw, 230px); height: auto; aspect-ratio: 9 / 16; border-radius: 18px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--card); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.25rem; }
+  .card h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
+  .card p { margin: 0; color: var(--soft); }
+  .soon { margin-top: 2.25rem; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--sun); border-radius: 16px; padding: 1.1rem 1.25rem; }
+  .soon p { margin: .25rem 0 0; color: var(--soft); }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--soft); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+  @media (max-width: 560px) {
+    .hero-in { flex-direction: column; align-items: flex-start; padding-top: 1.75rem; }
+    .icon { width: 96px; height: 96px; border-radius: 22px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Tayfun Games</h1>
-  <p class="lead">Small, friendly mobile games made by an independent developer in T&uuml;rkiye.</p>
+<div class="top">Tayfun Games</div>
 
-  <section class="card">
-    <h2>Shoo! Bird Puzzle</h2>
-    <p>A relaxing tap-away puzzle. Send every bird flying in the right order before the cat gets too close.
-       Free to play, in 20 languages. Coming soon to Google Play and the App Store.</p>
-    <div class="links">
-      <a href="https://tayfunerdagi.github.io/shoo-privacy/">Privacy policy and contact</a>
+<header class="hero">
+  <div class="hero-in">
+    <img class="icon" src="img/shoo_icon.png" width="192" height="192" alt="Shoo! Bird Puzzle app icon: a startled yellow bird with an orange cat behind it">
+    <div>
+      <h1>Shoo! Bird Puzzle</h1>
+      <p class="lead">The birds are napping on the wire and a hungry cat is sneaking closer. Tap them away in the right order before it pounces.</p>
+      <ul class="pills">
+        <li>300 levels</li>
+        <li>20 languages</li>
+        <li>Free to play</li>
+        <li>Works offline</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</header>
 
-  <footer>&copy; 2026 Tayfun Games</footer>
+<main>
+  <h2>A look at the game</h2>
+  <div class="shots" tabindex="0" role="group" aria-label="Screenshots of Shoo! Bird Puzzle">
+    <img src="img/shoo_play.jpg" width="540" height="960" alt="A puzzle board full of colourful birds, each facing one direction">
+    <img src="img/shoo_menu.jpg" width="540" height="960" loading="lazy" alt="The home screen: a world tour map where every level is a city">
+    <img src="img/shoo_cat_close.jpg" width="540" height="960" loading="lazy" alt="The cat creeping up on the birds while the timer runs down">
+    <img src="img/shoo_mechanics.jpg" width="540" height="960" loading="lazy" alt="A later level with sleepy birds, rocks, cages and fog">
+    <img src="img/shoo_boss.jpg" width="540" height="960" loading="lazy" alt="A boss level with a large board">
+  </div>
+
+  <h2>How it plays</h2>
+  <div class="grid">
+    <section class="card">
+      <h3>One tap, one bird</h3>
+      <p>Every bird looks one way. Tap it and it flies off in that direction, but only if nothing is in its path.</p>
+    </section>
+    <section class="card">
+      <h3>Beat the cat</h3>
+      <p>Clear the whole wire before time runs out. When the cat gets close, shoo it away to win a few more seconds.</p>
+    </section>
+    <section class="card">
+      <h3>Starts easy, grows with you</h3>
+      <p>300 hand-tuned levels. A new twist arrives every 10 levels: sleepy birds, rocks, cages and golden keys, fog, and lovebirds that only leave together.</p>
+    </section>
+    <section class="card">
+      <h3>A trip around the world</h3>
+      <p>Each level is its own city on the map. Collect up to three stars per level and come back any time to improve.</p>
+    </section>
+  </div>
+
+  <div class="soon">
+    <strong>Coming soon to Google Play and the App Store.</strong>
+    <p>The game is in its final test round. Store links will appear here on release day.</p>
+  </div>
 </main>
+
+<footer>
+  <span>&copy; 2026 Tayfun Games, an independent developer in T&uuml;rkiye</span>
+  <a href="https://tayfunerdagi.github.io/shoo-privacy/">Privacy policy and contact</a>
+</footer>
 </body>
 </html>
