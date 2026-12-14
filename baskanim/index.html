@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Başkanım: Belediye Simülasyonu</title>
+<meta name="description" content="Başkanım, arkadaşlarına karşı belediye başkanı adayı olduğun online mobil oyun. Her pazar 21.00'de seçim var.">
+<meta property="og:title" content="Başkanım: Belediye Simülasyonu">
+<meta property="og:description" content="Arkadaşına karşı belediye başkanı adayı ol. Her pazar 21.00'de seçim var.">
+<meta property="og:image" content="https://tayfunerdagi.github.io/baskanim/img/1.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/simge.png">
+<style>
+  :root { color-scheme: dark; --zemin: #0e1b33; --kart: #172848; --cizgi: #2b4068; --yazi: #f4f6fb; --sonuk: #b6c2da; --altin: #f2c14e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--yazi); background: var(--zemin); }
+  a { color: var(--altin); }
+  a:focus-visible { outline: 3px solid var(--altin); outline-offset: 3px; }
+  .ic { max-width: 960px; margin: 0 auto; padding-inline: 1.25rem; }
+  .ust { padding-block: 1.1rem; font-weight: 700; color: var(--sonuk); }
+  .bas { display: flex; gap: 1.5rem; align-items: center; padding-block: 1.5rem 2rem; }
+  .bas img { width: 128px; height: 128px; border-radius: 28px; flex: none; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.1; margin: 0 0 .5rem; color: var(--altin); }
+  .ozet { font-size: 1.15rem; margin: 0 0 1.1rem; max-width: 36rem; }
+  .dugme { display: inline-block; background: var(--altin); color: #1d1503; font-weight: 700; text-decoration: none; border-radius: 12px; padding: .7rem 1.2rem; }
+  .yakinda { display: block; color: var(--sonuk); margin-top: .6rem; font-size: .95rem; }
+  h2 { font-size: 1.35rem; margin: 2.25rem 0 .9rem; }
+  .ekranlar { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; }
+  .ekranlar img { flex: none; width: min(62vw, 230px); height: auto; border-radius: 18px; border: 1px solid var(--cizgi); }
+  .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 16px; padding: 1.1rem 1.25rem; }
+  .kart h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
+  .kart p { margin: 0; color: var(--sonuk); }
+  footer { color: var(--sonuk); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; padding-block: 2.5rem; }
+  @media (max-width: 560px) { .bas { flex-direction: column; align-items: flex-start; } .bas img { width: 96px; height: 96px; border-radius: 22px; } }
+</style>
+</head>
+<body>
+<div class="ic ust">Tayfun Games</div>
+<header class="ic bas">
+  <img src="img/simge.png" width="256" height="256" alt="Başkanım oyununun simgesi">
+  <div>
+    <h1>Başkanım</h1>
+    <p class="ozet">Arkadaşlarına karşı belediye başkanı adayı olduğun online mobil oyun. Her pazar saat 21.00'de sandıklar açılır.</p>
+    <a class="dugme" href="https://apps.apple.com/tr/app/id6846189024">App Store'dan indir</a>
+    <span class="yakinda">Android sürümü Google Play'de kapalı testte.</span>
+  </div>
+</header>
+
+<main class="ic">
+  <h2>Oyundan kareler</h2>
+  <div class="ekranlar" tabindex="0" role="group" aria-label="Başkanım ekran görüntüleri">
+    <img src="img/1.jpg" width="540" height="960" alt="Meydan mitingi: adayın kürsüde, halk etrafında">
+    <img src="img/2.jpg" width="540" height="960" loading="lazy" alt="Anket ekranı: beş adayın oy oranları">
+    <img src="img/3.jpg" width="540" height="960" loading="lazy" alt="Günlük iş: komşunun derdine üç cevaptan birini seçme">
+    <img src="img/4.jpg" width="540" height="960" loading="lazy" alt="Seçim gecesi: canlı oy sayımı">
+    <img src="img/5.jpg" width="540" height="960" loading="lazy" alt="Başkanım oyunundan ekran görüntüsü 5">
+  </div>
+
+  <h2>Nasıl oynanır?</h2>
+  <div class="kartlar">
+    <section class="kart"><h3>Aday ol</h3><p>Bir ilçede bağımsız adaysın ve oy oranın yalnızca %1. Pazar akşamına kadar çalış, sandıktan çıkmaya bak.</p></section>
+    <section class="kart"><h3>Her gün 12 iş</h3><p>Esnaf, muhtar, pazarcı, gençler, bütçe, ihale. Süre işlerken kararını ver.</p></section>
+    <section class="kart"><h3>Dört canlı görev</h3><p>09.00, 13.00, 17.00 ve 20.00'de. Saati gelene kadar danışmanınla prova yap, ekibini hazırla.</p></section>
+    <section class="kart"><h3>Arkadaşınla yarış</h3><p>Davet kodunu gönder, aynı koltuk için yarışın. Kürsüden laf at, rakibini canlı düelloya çağır.</p></section>
+  </div>
+
+  <h2>Giriş ve hesabın</h2>
+  <div class="kart">
+    <p>Oyuna misafir olarak ya da Google veya Apple hesabınla girebilirsin. Hesabınla girersen ilerlemen telefon değiştirdiğinde de açılır. Google'dan adını ve e-postanı istemeyiz; yalnızca hesap numaranın geri çevrilemeyen özetini saklarız. Ayrıntılar <a href="https://tayfunerdagi.github.io/baskanim-privacy/">gizlilik politikasında</a>. Hesabını oyunun içinden, PROFİL bölümünden silebilirsin.</p>
+  </div>
+
+  <h2>Bilmen gerekenler</h2>
+  <div class="kart">
+    <p>Oyun ücretsizdir, reklam ve isteğe bağlı satın almalar içerir. Oyundaki kişiler, partiler ve haberler kurgusaldır; oyunun hiçbir belediye, kamu kurumu ya da siyasi partiyle bağlantısı yoktur.</p>
+  </div>
+</main>
+
+<footer class="ic">
+  <span>&copy; 2026 Tayfun Games</span>
+  <a href="https://tayfunerdagi.github.io/baskanim-privacy/">Gizlilik politikası ve iletişim</a>
+</footer>
+</body>
+</html>
