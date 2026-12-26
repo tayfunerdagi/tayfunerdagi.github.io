@@ -3,111 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tayfun Games - Shoo! Bird Puzzle</title>
-<meta name="description" content="Tayfun Games makes small, friendly mobile games. Home of Shoo! Bird Puzzle: tap the birds off the wire before the sneaky cat pounces.">
-<meta property="og:title" content="Shoo! Bird Puzzle">
-<meta property="og:description" content="Tap the birds off the wire before the sneaky cat pounces. 300 levels, 20 languages, free to play.">
-<meta property="og:image" content="https://tayfunerdagi.github.io/img/shoo_menu.jpg">
+<title>Tayfun Games - Mobile games from Türkiye</title>
+<meta name="description" content="Tayfun Games makes mobile games: Mayor Rivals: Election Night (Başkanım) and Kıraathanem: Kaptırak Okey 101 are free on the App Store.">
+<meta property="og:title" content="Tayfun Games">
+<meta property="og:description" content="Mayor Rivals: Election Night (Başkanım) and Kıraathanem: Kaptırak Okey 101. Free on the App Store.">
+<meta property="og:image" content="https://tayfunerdagi.github.io/img/mayor/icon.jpg">
+<meta property="og:url" content="https://tayfunerdagi.github.io/">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/shoo_icon.png">
+<link rel="canonical" href="https://tayfunerdagi.github.io/">
+<link rel="icon" href="img/mayor/icon.jpg">
 <style>
   :root {
     color-scheme: light dark;
-    --ink: #1b2540; --soft: #55607a; --paper: #eef6ff; --card: #ffffff; --line: #d5e3f5;
-    --accent: #1565d8; --sun: #ffc93c; --sky1: #7cc8ff; --sky2: #dff2ff; --pill: #fff3cf; --pill-ink: #7a5200;
+    --ink: #17203a; --soft: #55607a; --paper: #f5f7fb; --card: #ffffff; --line: #dbe2ee;
+    --link: #1557b8; --btn: #14213f; --btn-ink: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ink: #e9eefb; --soft: #a3aec7; --paper: #0f1626; --card: #182135; --line: #28344e;
-      --accent: #7db4ff; --sky1: #16345c; --sky2: #0f1626; --pill: #3a2f10; --pill-ink: #ffd874;
+      --ink: #e9eefb; --soft: #a9b4cc; --paper: #0c1322; --card: #151e33; --line: #28344e;
+      --link: #8dbdff; --btn: #f2c14e; --btn-ink: #1a1405;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; color: var(--ink); background: var(--paper); }
-  a { color: var(--accent); }
-  .top { max-width: 960px; margin: 0 auto; padding: 1.1rem 1.25rem; font-weight: 700; letter-spacing: .02em; }
-  .hero { background: linear-gradient(180deg, var(--sky1), var(--sky2)); border-block: 1px solid var(--line); }
-  .hero-in { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; display: flex; gap: 1.5rem; align-items: center; }
-  .icon { width: 128px; height: 128px; border-radius: 28px; flex: none; box-shadow: 0 10px 24px rgba(10, 40, 90, .28); }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 .5rem; text-wrap: balance; }
-  .lead { font-size: 1.15rem; margin: 0 0 1rem; max-width: 34rem; }
-  .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-  .pills li { background: var(--pill); color: var(--pill-ink); border-radius: 999px; padding: .3rem .85rem; font-weight: 600; font-size: .95rem; }
-  main { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
-  h2 { font-size: 1.35rem; margin: 2.25rem 0 .9rem; }
-  .shots { display: flex; gap: 1rem; overflow-x: auto; padding: .25rem .25rem 1rem; margin-inline: -.25rem; scroll-snap-type: x mandatory; }
-  .shots img { flex: none; width: min(62vw, 230px); height: auto; aspect-ratio: 9 / 16; border-radius: 18px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--card); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.25rem; }
-  .card h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
-  .card p { margin: 0; color: var(--soft); }
-  .soon { margin-top: 2.25rem; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--sun); border-radius: 16px; padding: 1.1rem 1.25rem; }
-  .soon p { margin: .25rem 0 0; color: var(--soft); }
-  footer { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--soft); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
-  @media (max-width: 560px) {
-    .hero-in { flex-direction: column; align-items: flex-start; padding-top: 1.75rem; }
-    .icon { width: 96px; height: 96px; border-radius: 22px; }
-  }
+  a { color: var(--link); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding-inline: 1.25rem; }
+  .top { padding-block: 2rem 1.5rem; }
+  .top h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); line-height: 1.1; margin: 0 0 .4rem; }
+  .top p { margin: 0; color: var(--soft); font-size: 1.1rem; max-width: 40rem; }
+  .game { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .head { display: flex; gap: 1.25rem; align-items: center; }
+  .icon { width: 104px; height: 104px; border-radius: 23px; flex: none; }
+  h2 { font-size: clamp(1.35rem, 4.5vw, 1.8rem); line-height: 1.15; margin: 0; text-wrap: balance; }
+  .also { margin: .3rem 0 0; color: var(--soft); }
+  .game > p { margin: 1rem 0 0; max-width: 44rem; }
+  .shots { display: flex; gap: .75rem; overflow-x: auto; margin-top: 1.25rem; padding-bottom: .75rem; }
+  .shots img { flex: none; border-radius: 12px; height: auto; }
+  .tall img { width: min(46vw, 190px); }
+  .wide img { width: min(78vw, 420px); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-top: 1.25rem; }
+  .btn { display: inline-block; background: var(--btn); color: var(--btn-ink); text-decoration: none; font-weight: 700; padding: .75rem 1.25rem; border-radius: 12px; }
+  .note { color: var(--soft); font-size: .92rem; }
+  .small .icon { width: 72px; height: 72px; border-radius: 16px; }
+  .small h2 { font-size: 1.25rem; }
+  footer { padding-block: .5rem 2.5rem; color: var(--soft); font-size: .92rem; }
+  footer p { margin: 0 0 .4rem; }
 </style>
 </head>
 <body>
-<div class="top">Tayfun Games</div>
-
-<header class="hero">
-  <div class="hero-in">
-    <img class="icon" src="img/shoo_icon.png" width="192" height="192" alt="Shoo! Bird Puzzle app icon: a startled yellow bird with an orange cat behind it">
-    <div>
-      <h1>Shoo! Bird Puzzle</h1>
-      <p class="lead">The birds are napping on the wire and a hungry cat is sneaking closer. Tap them away in the right order before it pounces.</p>
-      <ul class="pills">
-        <li>300 levels</li>
-        <li>20 languages</li>
-        <li>Free to play</li>
-        <li>Works offline</li>
-      </ul>
-    </div>
-  </div>
+<header class="wrap top">
+  <h1>Tayfun Games</h1>
+  <p>Mobile games for playing with friends, made in Türkiye.</p>
 </header>
 
-<main>
-  <h2>A look at the game</h2>
-  <div class="shots" tabindex="0" role="group" aria-label="Screenshots of Shoo! Bird Puzzle">
-    <img src="img/shoo_play.jpg" width="540" height="960" alt="A puzzle board full of colourful birds, each facing one direction">
-    <img src="img/shoo_menu.jpg" width="540" height="960" loading="lazy" alt="The home screen: a world tour map where every level is a city">
-    <img src="img/shoo_cat_close.jpg" width="540" height="960" loading="lazy" alt="The cat creeping up on the birds while the timer runs down">
-    <img src="img/shoo_mechanics.jpg" width="540" height="960" loading="lazy" alt="A later level with sleepy birds, rocks, cages and fog">
-    <img src="img/shoo_boss.jpg" width="540" height="960" loading="lazy" alt="A boss level with a large board">
-  </div>
+<main class="wrap">
+  <article class="game">
+    <div class="head">
+      <img class="icon" src="img/mayor/icon.jpg" width="256" height="256" alt="Mayor Rivals app icon: a wooden podium with microphones">
+      <div>
+        <h2>Mayor Rivals: Election Night</h2>
+        <p class="also"><span lang="tr">Türkiye'de adı: Başkanım</span></p>
+      </div>
+    </div>
+    <p>Run for mayor of a small town against your friends. You start with 1% of the vote, take on new tasks every day, show up at live events and answer your rivals. Every Sunday night the polls close and the count begins.</p>
+    <div class="shots tall" tabindex="0" role="group" aria-label="Screenshots of Mayor Rivals">
+      <img src="img/mayor/1.jpg" width="460" height="1000" alt="A candidate speaks at a rally">
+      <img src="img/mayor/2.jpg" width="460" height="1000" alt="Two candidates compared in the poll">
+      <img src="img/mayor/3.jpg" width="460" height="1000" loading="lazy" alt="Election night: the new mayor waves to the crowd">
+      <img src="img/mayor/4.jpg" width="460" height="1000" loading="lazy" alt="Building something for the town">
+      <img src="img/mayor/5.jpg" width="460" height="1000" loading="lazy" alt="A resident asks a question with three possible answers">
+      <img src="img/mayor/6.jpg" width="460" height="1000" loading="lazy" alt="Challenging a rival to a live debate">
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6846189024">Get it on the App Store</a>
+      <a href="baskanim/" lang="tr" hreflang="tr">Türkçe sayfa</a>
+      <a href="https://tayfunerdagi.github.io/baskanim-privacy/">Privacy policy and contact</a>
+    </div>
+    <p class="note">Free to play, with ads and optional purchases. All people, parties and news in the game are fictional. The game is not connected to any government, public body or political party.</p>
+  </article>
 
-  <h2>How it plays</h2>
-  <div class="grid">
-    <section class="card">
-      <h3>One tap, one bird</h3>
-      <p>Every bird looks one way. Tap it and it flies off in that direction, but only if nothing is in its path.</p>
-    </section>
-    <section class="card">
-      <h3>Beat the cat</h3>
-      <p>Clear the whole wire before time runs out. When the cat gets close, shoo it away to win a few more seconds.</p>
-    </section>
-    <section class="card">
-      <h3>Starts easy, grows with you</h3>
-      <p>300 hand-tuned levels. A new twist arrives every 10 levels: sleepy birds, rocks, cages and golden keys, fog, and lovebirds that only leave together.</p>
-    </section>
-    <section class="card">
-      <h3>A trip around the world</h3>
-      <p>Each level is its own city on the map. Collect up to three stars per level and come back any time to improve.</p>
-    </section>
-  </div>
+  <article class="game">
+    <div class="head">
+      <img class="icon" src="img/kiraathanem/icon.jpg" width="256" height="256" alt="Kıraathanem app icon">
+      <div>
+        <h2 lang="tr">Kıraathanem: Kaptırak Okey 101</h2>
+        <p class="also">In Turkish</p>
+      </div>
+    </div>
+    <p lang="tr">Mahallenin kahvehanesi telefonunda. Çay demlenir, garson masaların arasında dolaşır, sen de arkadaşlarınla masaya oturursun. Kaptırak, 101 okey, okey, batak, koz maça, king, pişti ve tavla bir arada.</p>
+    <p>A Turkish coffeehouse on your phone, with eight traditional tile, card and board games to play with friends.</p>
+    <div class="shots wide" tabindex="0" role="group" aria-label="Screenshots of Kıraathanem">
+      <img src="img/kiraathanem/1.jpg" width="800" height="368" loading="lazy" alt="The game menu with eight traditional games">
+      <img src="img/kiraathanem/2.jpg" width="800" height="368" loading="lazy" alt="A Kaptırak table with wooden tile racks">
+      <img src="img/kiraathanem/3.jpg" width="800" height="368" loading="lazy" alt="A 101 okey hand on the rack">
+      <img src="img/kiraathanem/4.jpg" width="800" height="368" loading="lazy" alt="Backgammon with a glass of tea">
+      <img src="img/kiraathanem/5.jpg" width="800" height="368" loading="lazy" alt="Ordering tea and snacks at the table">
+      <img src="img/kiraathanem/6.jpg" width="800" height="368" loading="lazy" alt="The coffeehouse bill at the end of a game">
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/id6844784056">Get it on the App Store</a>
+      <a href="https://tayfunerdagi.github.io/kaptirak-privacy/">Privacy policy and contact</a>
+    </div>
+    <p class="note">Free to play, with ads and optional purchases. There is no real-money betting. Gold is only used inside the game and cannot be turned into money or passed to anyone else.</p>
+  </article>
 
-  <div class="soon">
-    <strong>Coming soon to Google Play and the App Store.</strong>
-    <p>The game is in its final test round. Store links will appear here on release day.</p>
-  </div>
+  <article class="game small">
+    <div class="head">
+      <img class="icon" src="img/shoo_icon.png" width="192" height="192" loading="lazy" alt="Shoo! Bird Puzzle app icon">
+      <div>
+        <h2>Shoo! Bird Puzzle</h2>
+        <p class="also">Coming soon. Tap the birds off the wire before the cat pounces. <a href="shoo/">See the game</a></p>
+      </div>
+    </div>
+  </article>
 </main>
 
-<footer>
-  <span>&copy; 2026 Tayfun Games, an independent developer in T&uuml;rkiye</span>
-  <a href="https://tayfunerdagi.github.io/shoo-privacy/">Privacy policy and contact</a>
+<footer class="wrap">
+  <p>&copy; 2026 Tayfun Games, Türkiye</p>
+  <p>Privacy policies: <a href="https://tayfunerdagi.github.io/baskanim-privacy/">Mayor Rivals</a>, <a href="https://tayfunerdagi.github.io/kaptirak-privacy/">Kıraathanem</a>, <a href="https://tayfunerdagi.github.io/shoo-privacy/">Shoo!</a></p>
 </footer>
 </body>
 </html>
