@@ -1,5 +1,5 @@
 OWNERDOMAIN=tayfunerdagi.github.io
-google.com, pub-4905317989155936, DIRECT, f08c47fec0942fa0
+google.com, pub-2649806928205227, DIRECT, f08c47fec0942fa0
 ironsrc.com, 711123, DIRECT
 media.net, 8CUH2L333, RESELLER
 sharethrough.com, 3817, RESELLER, d53b998a7bd4ecd2
